@@ -302,7 +302,7 @@ export function BoardView({
                         )}
                     >
                         <UserIcon className="size-3.5" />
-                        My tasks
+                        My Tasks
                     </button>
                     {hasFilters && (
                         <Button
