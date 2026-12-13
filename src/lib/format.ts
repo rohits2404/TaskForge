@@ -1,12 +1,18 @@
-export function greetingFor(date: Date) {
-    const hour = date.getHours();
-    if (hour < 12) {
-        return "Good Morning";
-    }
-    if (hour < 18) {
-        return "Good Afternoon";
-    }
-    return "Good Evening";
+export function greetingFor(date: Date, timeZone?: string) {
+    const hour = timeZone
+        ? Number(
+              new Intl.DateTimeFormat("en-US", {
+                  hour: "numeric",
+                  hourCycle: "h23",
+                  timeZone,
+              }).format(date),
+          )
+        : date.getHours();
+
+    if (hour >= 5 && hour < 12) return "Good Morning";
+    if (hour >= 12 && hour < 17) return "Good Afternoon";
+    if (hour >= 17 && hour < 21) return "Good Evening";
+    return "Good Night";
 }
 
 export function formatLongDate(date: Date) {
